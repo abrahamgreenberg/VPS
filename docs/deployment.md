@@ -23,7 +23,10 @@ Everything runs on a **single-node Docker Swarm** on a Vultr VPS. DNS is at Name
 
 ## 2. DNS (Namecheap)
 
-A records pointing at the VPS IP (or one wildcard `*.abrahamgreenberg.co.uk`):
+A records pointing at the VPS IP (or one wildcard `*.abrahamgreenberg.co.uk`).
+**Wildcard trap:** a wildcard does not apply to a name that has any other record of its own. If a host also has e.g. a TXT record
+(Google site verification on `portainer.` did this), its A lookup returns empty and browsers show `DNS_PROBE_FINISHED_NXDOMAIN`; give that
+host its own explicit A record. Check with `dig +short <host>.abrahamgreenberg.co.uk @1.1.1.1`.
 
 | Host | Served by | Gate |
 | ---- | --------- | ---- |
